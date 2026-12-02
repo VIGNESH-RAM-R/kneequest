@@ -1,0 +1,251 @@
+{
+  "protocol_version": "1.1",
+  "quaternion_scale": 16384,
+  "packet_bytes": 20,
+  "note": "Generated test vectors. Both web/src/data/packet.ts tests and firmware encoder checks must reproduce these exactly. quaternion values are the decoded floats (int16/16384).",
+  "cases": [
+    {
+      "name": "identity_seq1",
+      "description": "Both sensors identity, fully calibrated, both OK, IMUPLUS, battery 100%",
+      "hex": "01 00 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00 3F 64",
+      "decoded": {
+        "seq": 1,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status_raw": 63,
+        "thigh_calib": 3,
+        "shin_calib": 3,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "IMUPLUS",
+        "battery": 100
+      }
+    },
+    {
+      "name": "seq_max",
+      "description": "seq=65535; the next packet seq=0 is NOT a gap",
+      "hex": "FF FF 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00 3F 64",
+      "decoded": {
+        "seq": 65535,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status_raw": 63,
+        "thigh_calib": 3,
+        "shin_calib": 3,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "IMUPLUS",
+        "battery": 100
+      }
+    },
+    {
+      "name": "seq_wrap_zero",
+      "description": "follows seq_max without a gap",
+      "hex": "00 00 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00 3F 64",
+      "decoded": {
+        "seq": 0,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status_raw": 63,
+        "thigh_calib": 3,
+        "shin_calib": 3,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "IMUPLUS",
+        "battery": 100
+      }
+    },
+    {
+      "name": "negative_component",
+      "description": "thigh qx = -1.0 (180 deg about x)",
+      "hex": "07 00 00 00 00 C0 00 00 00 00 00 40 00 00 00 00 00 00 3F 64",
+      "decoded": {
+        "seq": 7,
+        "thigh": [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status_raw": 63,
+        "thigh_calib": 3,
+        "shin_calib": 3,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "IMUPLUS",
+        "battery": 100
+      }
+    },
+    {
+      "name": "unknown_battery",
+      "description": "battery 255 = unknown",
+      "hex": "08 00 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00 3F FF",
+      "decoded": {
+        "seq": 8,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status_raw": 63,
+        "thigh_calib": 3,
+        "shin_calib": 3,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "IMUPLUS",
+        "battery": null
+      }
+    },
+    {
+      "name": "ndof_partial_calib",
+      "description": "thigh calib 1, shin calib 2, NDOF mode, battery 57%",
+      "hex": "09 00 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00 79 39",
+      "decoded": {
+        "seq": 9,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status_raw": 121,
+        "thigh_calib": 1,
+        "shin_calib": 2,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "NDOF",
+        "battery": 57
+      }
+    },
+    {
+      "name": "shin_read_error",
+      "description": "shin OK bit cleared (read error, last good quaternion repeated)",
+      "hex": "0A 00 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00 13 50",
+      "decoded": {
+        "seq": 10,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "status_raw": 19,
+        "thigh_calib": 3,
+        "shin_calib": 0,
+        "thigh_ok": true,
+        "shin_ok": false,
+        "mode": "IMUPLUS",
+        "battery": 80
+      }
+    },
+    {
+      "name": "knee_90_about_x",
+      "description": "shin rotated 90 deg about x relative to thigh",
+      "hex": "0B 00 00 40 00 00 00 00 00 00 41 2D 41 2D 00 00 00 00 3F 5A",
+      "decoded": {
+        "seq": 11,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          0.707092,
+          0.707092,
+          0.0,
+          0.0
+        ],
+        "status_raw": 63,
+        "thigh_calib": 3,
+        "shin_calib": 3,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "IMUPLUS",
+        "battery": 90
+      }
+    },
+    {
+      "name": "knee_45_about_x",
+      "description": "shin rotated 45 deg about x relative to thigh",
+      "hex": "0C 00 00 40 00 00 00 00 00 00 21 3B 7E 18 00 00 00 00 3F 5A",
+      "decoded": {
+        "seq": 12,
+        "thigh": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shin": [
+          0.923889,
+          0.38269,
+          0.0,
+          0.0
+        ],
+        "status_raw": 63,
+        "thigh_calib": 3,
+        "shin_calib": 3,
+        "thigh_ok": true,
+        "shin_ok": true,
+        "mode": "IMUPLUS",
+        "battery": 90
+      }
+    }
+  ]
+}

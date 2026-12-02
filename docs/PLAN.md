@@ -193,6 +193,13 @@ Each phase lists: **goal**, tasks for **Vignesh (SW)**, **Ruben (HW)**, **Joint*
 - [ ] 1.5 Live plot page (uPlot) showing simulated angle at 50 Hz with < 5 % CPU on a laptop.
 - [ ] 1.6 Recorder: any DataSource → CSV (format in protocol.md §5) + session JSON metadata.
 
+**Integration readiness (so the hardware drops in within days; see `docs/INTEGRATION.md`)**
+- [ ] 1.6a **Continuous deployment:** a GitHub Actions workflow builds `web/` and publishes it to GitHub Pages on every push to `main` (Vite `base: '/kneequest/'`). Ruben tests from the link, with no install.
+- [ ] 1.6b **Device Check page** (spec in INTEGRATION.md §2): rate, loss, quaternion norms, status bits, battery, two live 3D blocks (one per pod), raw hex, command buttons, "Save diagnostics" export. Works with Mock, Serial and BLE sources.
+- [ ] 1.6c **`docs/protocol-vectors.json` drives the tests:** `packet.ts` tests load every case from this file. Add an `encodePacket()` and a "Vector player" MockSource mode that plays the vectors in a loop (mirrors Ruben's dummy firmware).
+- [ ] 1.6d **SerialSource** (Web Serial) parsing the protocol.md §5 serial CSV, brought forward from Phase 2 because it's Ruben's first bring-up path.
+- [ ] 1.6e **`firmware/examples/protocol_dummy`**: a minimal PlatformIO sketch that advertises the service and streams the vectors at 50 Hz with no sensors. Vignesh drafts it with Claude Code; **Ruben reviews and owns it**.
+
 **Ruben (HW)** (start as soon as parts arrive; until then, do 1.10 and research)
 - [ ] 1.7 ESP32 + one BNO055 on breadboard: read quaternion at 50 Hz over I²C, print CSV over serial.
 - [ ] 1.8 Second BNO055 with ADR high (address 0x29). Both read in the same loop; measure actual loop rate.
@@ -206,6 +213,7 @@ Each phase lists: **goal**, tasks for **Vignesh (SW)**, **Ruben (HW)**, **Joint*
 - [ ] `npm test` green; packet + quaternion tests ≥ 20 cases.
 - [ ] Mock data → live plot → CSV → replay works end-to-end.
 - [ ] Firmware streams the dummy packet over BLE; laptop decodes it.
+- [ ] The deployed link opens on Ruben's laptop; Device Check passes INTEGRATION.md Stage 0 with `protocol_dummy`.
 
 **Claude Code prompts**
 - *"Implement web/src/data/packet.ts per docs/protocol.md §3. Write Vitest tests first covering: identity quaternions, negative components, battery 255 = unknown, status bit unpacking, seq wrap 65535→0. Then implement until green."*

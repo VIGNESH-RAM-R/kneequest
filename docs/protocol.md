@@ -88,6 +88,8 @@ host_ms,seq,qt_w,qt_x,qt_y,qt_z,qs_w,qs_x,qs_y,qs_z,status,battery,angle_a_deg,a
 
 ## 6. Test vectors (both sides must pass)
 
+The complete, machine-readable set lives in **`docs/protocol-vectors.json`** (hex bytes + expected decoded values). Web tests load it directly, and the firmware encoder must reproduce every case byte-for-byte. The table below is a human-readable summary.
+
 | Case | Bytes (hex) | Decoded |
 |---|---|---|
 | Identity, seq 1 | `01 00 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00 3F 64` | seq=1, both q=(1,0,0,0), status=0x3F (both calib 3, both OK, IMUPLUS), battery=100 |
