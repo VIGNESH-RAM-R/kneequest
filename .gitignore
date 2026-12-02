@@ -1,0 +1,30 @@
+# Node / web
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+
+# Python / analysis
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# PlatformIO / firmware
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Data (keep data/samples/ tracked, ignore raw recordings)
+data/raw/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
